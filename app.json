@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "RSD input focus repro",
+    "slug": "rsd-native-inputfocus-repro",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
+    "newArchEnabled": true,
+    "android": {
+      "package": "com.anonymous.rsdnativeinputfocusrepro"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+diff --git a/dist/native/index.js b/dist/native/index.js
+index d90afcb197740d85a7a1989fc2a657580abb8170..0db53b8de89b21b203cc5c6a4f98000d1cee7a60 100644
+--- a/dist/native/index.js
++++ b/dist/native/index.js
+@@ -2772,6 +2772,18 @@ function getOrCreateStrictRef(node, tagName, viewportScale) {
+           }
+         });
+       } else if (tagName === 'input' || tagName === 'textarea') {
++        // `focus()` is inherited from the native host instance via the
++        // prototype chain. When called as `strictRef.focus()`, the method
++        // executes with `this === strictRef` instead of `this === node`.
++        // React Native TextInput.focus() is receiver-sensitive, so explicitly
++        // forward it to preserve the native host instance as the receiver.
++        if (typeof node.focus === 'function') {
++          Object.defineProperty(strictRef, 'focus', {
++            value: (...args) => node.focus(...args),
++            configurable: true,
++          });y
++        }
++
+         const setSelectionRange = node?.setSelectionRange;
+         if (setSelectionRange == null) {
+           Object.defineProperty(strictRef, 'setSelectionRange', {

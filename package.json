@@ -1,0 +1,26 @@
+{
+  "name": "rsd-native-inputfocus-repro",
+  "version": "0.1.4",
+  "private": true,
+  "description": "Expo setup-guide-aligned reproduction for React Strict DOM input focus being broken.",
+  "main": "index.js",
+  "scripts": {
+    "start": "expo start -c",
+    "repro:android": "expo run:android --no-build-cache",
+    "repro:ios": "expo run:ios --no-build-cache",
+    "patch:apply": "node ./scripts/enable-pnpm-patch.mjs && rm -rf node_modules pnpm-lock.yaml && pnpm install",
+    "patch:reset": "node ./scripts/disable-pnpm-patch.mjs && rm -rf node_modules pnpm-lock.yaml && pnpm install"
+  },
+  "dependencies": {
+    "@expo/metro-runtime": "56.0.14",
+    "autoprefixer": "^10.5.0",
+    "expo": "~56.0.0",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "react-native": "0.85.3",
+    "react-strict-dom": "0.0.55"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.28.0"
+  }
+}
